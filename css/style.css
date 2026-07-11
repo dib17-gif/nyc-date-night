@@ -23,49 +23,32 @@ body{
 
 }
 
+/*========================================
+    STAIRCASE SCENE
+========================================*/
+
 #staircase{
 
     position:absolute;
 
     inset:0;
 
-    background:#11213d;
+    overflow:hidden;
 
-}
+    background:
+        lradial-gradient(
+            circle at top right,
+            rgba(170,200,255,.18),
+            transparent 35%
+        ),
 
-#signpost{
-
-    position:absolute;
-
-    bottom:80px;
-
-    right:120px;
-
-}
-
-#spotButton{
-
-    padding:18px 32px;
-
-    font-size:22px;
-
-    border:none;
-
-    border-radius:12px;
-
-    background:#8b5a2b;
-
-    color:white;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-}
-
-#spotButton:hover{
-
-    transform:scale(1.05);
+        linear-gradient(
+            to bottom,
+            #0b1832 0%,
+            #162f59 40%,
+            #1a3766 70%,
+            #102448 100%
+        );
 
 }
 
@@ -629,11 +612,11 @@ body{
 
     position:absolute;
 
-    bottom:55px;
+    left: 155%;
 
-    right:120px;
+    bottom:35px;
 
-    z-index:20;
+    z-index:100;
 
 }
 
@@ -647,7 +630,7 @@ body{
 
     border:none;
 
-    border-radius:8px;
+    border: radius 5px;
 
     padding:14px 30px;
 
@@ -657,7 +640,7 @@ body{
 
     cursor:pointer;
 
-    transform:rotate(-2deg);
+    transform:none;
 
     transition:.3s;
 
@@ -673,7 +656,7 @@ body{
 
     position:absolute;
 
-    right:-26px;
+    right:26px;
 
     top:0;
 
@@ -701,9 +684,9 @@ body{
 
     top:48px;
 
-    width:10px;
+    width: 5px;
 
-    height:70px;
+    height:50px;
 
     background:#5b3a1f;
 
@@ -881,225 +864,151 @@ body{
 
     position:absolute;
 
-    left:50%;
+    left:44%;
 
-    bottom:110px;
+    bottom: 5px;
 
     transform:translateX(-50%);
 
     display:flex;
 
-    gap:70px;
-
     align-items:flex-end;
+
+    gap:18px;
 
     z-index:20;
 
 }
 
-.person{
+#boy{
+
+    width:120px;
+
+}
+
+#boy svg{
+
+    width:120px;
+
+    display:block;
+
+}
+
+#girl{
+
+    width:115px;
+
+}
+
+#girl svg{
+
+    width:115px;
+
+    display:block;
+
+}
+
+#couple.fadeIn{
+
+    opacity:1;
+
+}
+
+/*========================================
+    Wooden Sign
+========================================*/
+
+#signpost{
+
+    position:absolute;
+
+    right:60px;
+
+    bottom:35px;
+
+    z-index:50;
+
+}
+
+/* Wooden Pole */
+
+#signpost::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:18px;
+
+    height:95px;
+
+    background:#6b4520;
+
+    left:50%;
+
+    bottom:-92px;
+
+    transform:translateX(-50%);
+
+    border-radius:3px;
+
+}
+
+/* Wooden Board */
+
+#spotButton{
 
     position:relative;
 
-    width:50px;
+    width:260px;
 
-    height:150px;
+    height:65px;
+
+    background:#99612d;
+
+    color:#fff8ec;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.35);
+
+    transition:.25s;
 
 }
 
+/* Arrow Head */
 
-/*========================================================
-    HEAD
-========================================================*/
+#spotButton::after{
 
-.head{
+    content:"";
 
     position:absolute;
 
-    top:0;
+    right:-34px;
 
-    left:50%;
+    top:50%;
 
-    transform:translateX(-50%);
+    transform:translateY(-50%);
 
-    width:32px;
+    border-left:34px solid #99612d;
 
-    height:32px;
+    border-top:32px solid transparent;
 
-    border:3px solid white;
-
-    border-radius:50%;
-
-    background:transparent;
+    border-bottom:32px solid transparent;
 
 }
 
+#spotButton:hover{
 
-/*========================================================
-    BODY
-========================================================*/
-
-.body{
-
-    position:absolute;
-
-    top:35px;
-
-    left:50%;
-
-    transform:translateX(-50%);
-
-    width:3px;
-
-    height:52px;
-
-    background:white;
-
-}
-
-
-/*========================================================
-    GIRL DRESS
-========================================================*/
-
-.dress{
-
-    position:absolute;
-
-    top:35px;
-
-    left:50%;
-
-    transform:translateX(-50%);
-
-    width:0;
-
-    height:0;
-
-    border-left:18px solid transparent;
-
-    border-right:18px solid transparent;
-
-    border-top:48px solid white;
-
-}
-
-
-/*========================================================
-    ARMS
-========================================================*/
-
-.arm{
-
-    position:absolute;
-
-    width:34px;
-
-    height:3px;
-
-    background:white;
-
-    top:52px;
-
-    transform-origin:left center;
-
-}
-
-.arm.left{
-
-    left:24px;
-
-    transform:rotate(140deg);
-
-}
-
-.arm.right{
-
-    left:26px;
-
-    transform:rotate(40deg);
-
-}
-
-
-/*========================================================
-    LEGS
-========================================================*/
-
-.leg{
-
-    position:absolute;
-
-    width:36px;
-
-    height:3px;
-
-    background:white;
-
-    top:88px;
-
-    transform-origin:left center;
-
-}
-
-.leg.left{
-
-    left:24px;
-
-    transform:rotate(120deg);
-
-}
-
-.leg.right{
-
-    left:24px;
-
-    transform:rotate(60deg);
-
-}
-
-
-/*========================================================
-    HAIR
-========================================================*/
-
-.boy .hair{
-
-    position:absolute;
-
-    width:26px;
-
-    height:8px;
-
-    border-top:3px solid white;
-
-    border-radius:20px;
-
-    top:-6px;
-
-    left:50%;
-
-    transform:translateX(-50%);
-
-}
-
-.girl .hair{
-
-    position:absolute;
-
-    width:36px;
-
-    height:18px;
-
-    border-top:3px solid white;
-
-    border-radius:50%;
-
-    top:-8px;
-
-    left:50%;
-
-    transform:translateX(-50%);
+    transform:scale(1.04);
 
 }
 
@@ -1129,6 +1038,67 @@ body{
 
 }
 
+/*========================================
+    Speech Bubble
+========================================*/
+
+#speechBubble{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom: 200px;
+
+    transform:translateX(-50%);
+
+    background:white;
+
+    color:#222;
+
+    padding:14px 26px;
+
+    border-radius:24px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    opacity:0;
+
+    transition:.6s;
+
+    z-index:40;
+
+    box-shadow:0 6px 15px rgba(0,0,0,.2);
+
+}
+
+#speechBubble::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:60%;
+
+    bottom:-10px;
+
+    width:18px;
+
+    height:18px;
+
+    background:white;
+
+    transform:rotate(45deg);
+
+}
+
+#speechBubble.show{
+
+    opacity:1;
+
+}
 
 /*========================================================
     STAIRCASE SCENE
@@ -1154,7 +1124,7 @@ body{
 
     height:100%;
 
-    left:-120px;
+    left:-50px;
 
     top:100px;
 
@@ -1437,5 +1407,327 @@ body{
     left:1080px;
 
     bottom: 665px;
+
+}
+
+/*========================================
+    Boy Right Arm Animation
+========================================*/
+
+#boyRightArm{
+
+    transform-box: fill-box;
+    transform-origin: top left;
+
+}
+
+.wave{
+
+    animation: wave 1.2s ease-in-out 2;
+
+}
+
+@keyframes wave{
+
+    0%{
+
+        transform: rotate(0deg);
+
+    }
+
+    50%{
+
+        transform: rotate(-10deg);
+
+    }
+
+    100%{
+
+        transform: rotate(0deg);
+
+    }
+
+}
+
+/*========================================
+    STAIR COUPLE
+========================================*/
+
+#stairCouple{
+
+    position:absolute;
+
+    left:110px;
+    bottom:90px;
+
+    display:flex;
+    align-items:flex-end;
+
+    gap:0;
+
+    z-index:20;
+
+    opacity:0;
+
+    transition:
+        left .45s ease,
+        bottom .45s ease,
+        opacity .6s ease;
+
+}
+
+#stairBoy{
+
+    width:88px;
+
+}
+
+#stairBoy svg{
+
+    width:88px;
+    display:block;
+
+}
+
+#stairGirl{
+
+    width:85px;
+
+}
+
+#stairGirl svg{
+
+    width:85px;
+    display:block;
+
+}
+
+
+#stairBoy,
+#stairGirl{
+
+    animation:bounce .35s ease-in-out infinite alternate;
+
+}
+
+@keyframes bounce{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-3px);
+
+    }
+
+}
+
+#stairCouple{
+
+    cursor:pointer;
+
+    transition:left .45s ease,
+               bottom .45s ease;
+
+}
+
+/*========================================
+    Destination Glow
+========================================*/
+
+.destination{
+
+    transition:
+        box-shadow .4s ease,
+        transform .3s ease,
+        background .3s ease;
+
+}
+
+.destination.activeDoor{
+
+    background:#fff6d8;
+
+    color:#222;
+
+    transform:scale(1.08);
+
+    box-shadow:
+        0 0 12px #ffd54d,
+        0 0 24px #ffd54d,
+        0 0 40px rgba(255,213,77,.7);
+
+}
+
+/*========================================
+    HOME BUTTON
+========================================*/
+
+#homeEnding{
+
+    position:absolute;
+
+    top:120px;
+    right:90px;
+
+    opacity:0;
+
+    transition:.8s;
+
+    z-index:300;
+
+}
+
+#homeButton{
+
+    background:#8b5d31;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:16px 28px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:0 0 20px rgba(255,220,120,.4);
+
+}
+
+#homeButton:hover{
+
+    transform:scale(1.06);
+
+}
+
+
+/*========================================
+    END SCREEN
+========================================*/
+
+#endingScreen{
+
+    position:absolute;
+
+    inset:0;
+
+    background:#000;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:1.5s;
+
+    z-index:999;
+
+}
+
+#endingScreen.show{
+
+    opacity:1;
+
+}
+
+#endingScreen h1{
+
+    color:white;
+
+    font-size:48px;
+
+    margin-bottom:20px;
+
+}
+
+#endingScreen p{
+
+    color:#d9d9d9;
+
+    font-size:24px;
+
+}
+
+/*========================================
+    STARS
+========================================*/
+
+.nightStars{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+.nightStars span{
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:0 0 12px white;
+
+    animation:twinkle 2.5s infinite alternate;
+
+}
+
+/* Big Stars */
+
+.s1{left:8%;top:10%;width:6px;height:6px;animation-delay:.2s;}
+.s2{left:20%;top:18%;width:5px;height:5px;animation-delay:1s;}
+.s3{left:32%;top:7%;width:7px;height:7px;animation-delay:1.8s;}
+.s4{left:45%;top:14%;width:4px;height:4px;animation-delay:.7s;}
+.s5{left:58%;top:9%;width:6px;height:6px;animation-delay:1.2s;}
+.s6{left:70%;top:20%;width:5px;height:5px;animation-delay:.4s;}
+.s7{left:82%;top:8%;width:7px;height:7px;animation-delay:2s;}
+.s8{left:92%;top:15%;width:5px;height:5px;animation-delay:.5s;}
+
+.s9{left:12%;top:30%;width:4px;height:4px;animation-delay:1.5s;}
+.s10{left:28%;top:35%;width:6px;height:6px;animation-delay:.6s;}
+.s11{left:42%;top:28%;width:5px;height:5px;animation-delay:2.2s;}
+.s12{left:60%;top:33%;width:7px;height:7px;animation-delay:1.7s;}
+.s13{left:76%;top:27%;width:4px;height:4px;animation-delay:.8s;}
+.s14{left:88%;top:34%;width:6px;height:6px;animation-delay:1.1s;}
+.s15{left:52%;top:20%;width:8px;height:8px;animation-delay:2.5s;}
+
+@keyframes twinkle{
+
+    0%{
+
+        opacity:.25;
+
+        transform:scale(.7);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:scale(1.25);
+
+    }
 
 }
